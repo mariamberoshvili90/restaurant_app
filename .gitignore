@@ -42,3 +42,13 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Local environment files
+src/environments/environment.development.ts
+src/environments/environment.local.ts

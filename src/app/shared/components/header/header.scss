@@ -1,0 +1,189 @@
+:host {
+  display: block;
+}
+
+.header {
+  width: 100%;
+  background: #ffffff;
+  position: relative;
+  z-index: 100;
+}
+
+.header-container {
+  width: 100%;
+  max-width: 1400px;
+  min-height: 80px;
+  margin: 0 auto;
+  padding: 0 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.left-side,
+.right-side,
+.desktop-nav {
+  display: flex;
+  align-items: center;
+}
+
+.left-side {
+  gap: 50px;
+}
+
+.desktop-nav {
+  gap: 30px;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 800;
+  color: #f97316;
+}
+
+.desktop-nav a,
+.mobile-menu a {
+  color: #333;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.desktop-nav a:hover,
+.desktop-nav a.active,
+.mobile-menu a:hover {
+  color: #f97316;
+}
+
+.signup {
+  background: #f97316;
+  color: #fff !important;
+  padding: 12px 22px;
+  border-radius: 8px;
+
+  &:hover {
+    background: #ea580c;
+  }
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+
+  span {
+    display: block;
+    width: 26px;
+    height: 3px;
+    margin: 5px 0;
+    background: #333;
+    border-radius: 3px;
+  }
+}
+
+.mobile-menu {
+  display: none;
+}
+
+// Tablet and mobile
+@media (max-width: 768px) {
+  .header-container {
+    min-height: 70px;
+    padding: 0 20px;
+  }
+
+  .left-side {
+    gap: 0;
+  }
+
+  .desktop-nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .mobile-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+    background: #fff;
+    border-top: 1px solid #eee;
+
+    a {
+      padding: 8px 0;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .header-container {
+    padding: 0 16px;
+  }
+
+  .logo {
+    font-size: 24px;
+  }
+}
+
+.account-menu {
+  position: relative;
+}
+
+.user-icon {
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background: #fff3e8;
+  color: #f47b20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: #ffe3cc;
+  }
+}
+
+.account-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  min-width: 160px;
+  padding: 12px;
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 200;
+
+  span {
+    font-weight: 600;
+    color: #333;
+  }
+
+  button {
+    border: none;
+    background: #f47b20;
+    color: white;
+    padding: 9px;
+    border-radius: 6px;
+    cursor: pointer;
+
+    &:hover {
+      background: #dc6812;
+    }
+  }
+}

@@ -1,0 +1,73 @@
+<section class="auth-page">
+  <div class="verify-card">
+
+    <div class="verify-header">
+      <h1>Verify Your Email</h1>
+      <p>
+        Enter the verification code sent to your email address.
+      </p>
+    </div>
+
+    <form [formGroup]="verifyForm" (ngSubmit)="onSubmit()">
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="Enter your email"
+        />
+
+        @if (
+          verifyForm.controls.email.touched &&
+          verifyForm.controls.email.hasError('required')
+        ) {
+          <span class="error-text">Email is required.</span>
+        }
+
+        @if (
+          verifyForm.controls.email.touched &&
+          verifyForm.controls.email.hasError('email')
+        ) {
+          <span class="error-text">Enter a valid email.</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="code">Verification Code</label>
+
+        <input
+          id="code"
+          type="text"
+          formControlName="code"
+          placeholder="Enter verification code"
+        />
+
+        @if (
+          verifyForm.controls.code.touched &&
+          verifyForm.controls.code.hasError('required')
+        ) {
+          <span class="error-text">Verification code is required.</span>
+        }
+      </div>
+
+      @if (errorMessage()) {
+        <p class="error-text server-error">
+          {{ errorMessage() }}
+        </p>
+      }
+
+      <button
+        type="submit"
+        class="verify-btn"
+        [disabled]="isLoading()"
+      >
+        {{ isLoading() ? 'Verifying...' : 'Verify Email' }}
+      </button>
+
+    </form>
+
+  </div>
+</section>

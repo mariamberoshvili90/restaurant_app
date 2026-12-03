@@ -1,0 +1,313 @@
+
+<section class="profile-page">
+  <div class="profile-container">
+
+    <header class="page-header">
+      <h1>My Profile</h1>
+      <p>Manage your personal information and account settings.</p>
+    </header>
+
+    @if (isLoading()) {
+      <div class="loading-state">
+        <p>Loading profile...</p>
+      </div>
+    } @else if (errorMessage() && !isEditing()) {
+      <p class="error-message">{{ errorMessage() }}</p>
+    } @else if (profile(); as user) {
+
+      <!-- Profile Card -->
+      <section class="profile-card">
+
+        @if (!isEditing()) {
+
+          <div class="profile-image">
+            @if (user.picture) {
+              <img [src]="user.picture" [alt]="user.firstName" />
+            } @else {
+              <span>
+                {{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}
+              </span>
+            }
+          </div>
+
+          <h2>{{ user.firstName }} {{ user.lastName }}</h2>
+          <p class="profile-email">{{ user.email }}</p>
+
+          <div class="profile-details">
+
+            <div class="detail-item">
+              <span class="detail-label">Phone Number</span>
+              <strong>{{ user.phoneNumber || 'Not provided' }}</strong>
+            </div>
+
+            <div class="detail-item">
+              <span class="detail-label">Address</span>
+              <strong>{{ user.address || 'Not provided' }}</strong>
+            </div>
+
+            <div class="detail-item">
+              <span class="detail-label">Age</span>
+              <strong>{{ user.age ?? 'Not provided' }}</strong>
+            </div>
+
+            <div class="detail-item">
+              <span class="detail-label">Member Since</span>
+              <strong>{{ user.createdAt | date:'mediumDate' }}</strong>
+            </div>
+
+          </div>
+
+          <button
+            type="button"
+            class="primary-btn edit-btn"
+            (click)="editProfile()"
+          >
+            Edit Profile
+          </button>
+
+        } @else {
+
+          <div class="section-heading">
+            <h2>Edit Profile</h2>
+            <p>Update your personal information.</p>
+          </div>
+
+          <form
+            [formGroup]="profileForm"
+            (ngSubmit)="saveProfile()"
+            class="profile-form"
+          >
+
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input id="firstName" type="text" formControlName="firstName" />
+
+              @if (
+                profileForm.controls.firstName.touched &&
+                profileForm.controls.firstName.invalid
+              ) {
+                <small>First name is required.</small>
+              }
+            </div>
+
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input id="lastName" type="text" formControlName="lastName" />
+
+              @if (
+                profileForm.controls.lastName.touched &&
+                profileForm.controls.lastName.invalid
+              ) {
+                <small>Last name is required.</small>
+              }
+            </div>
+
+            <div class="form-group">
+              <label for="phoneNumber">Phone Number</label>
+              <input id="phoneNumber" type="tel" formControlName="phoneNumber" />
+
+              @if (
+                profileForm.controls.phoneNumber.touched &&
+                profileForm.controls.phoneNumber.invalid
+              ) {
+                <small>Enter a valid phone number.</small>
+              }
+            </div>
+
+            <div class="form-group">
+              <label for="picture">Profile Picture URL</label>
+              <input id="picture" type="url" formControlName="picture" />
+
+              @if (
+                profileForm.controls.picture.touched &&
+                profileForm.controls.picture.invalid
+              ) {
+                <small>Enter a valid image URL.</small>
+              }
+            </div>
+
+            <div class="form-group">
+              <label for="address">Address</label>
+              <input id="address" type="text" formControlName="address" />
+            </div>
+
+            <div class="form-group">
+              <label for="age">Age</label>
+              <input id="age" type="number" formControlName="age" />
+
+              @if (
+                profileForm.controls.age.touched &&
+                profileForm.controls.age.invalid
+              ) {
+                <small>Age must be between 1 and 120.</small>
+              }
+            </div>
+
+            <div class="form-actions">
+              <button
+                type="submit"
+                class="primary-btn"
+                [disabled]="isSaving()"
+              >
+                {{ isSaving() ? 'Saving...' : 'Save Changes' }}
+              </button>
+
+              <button
+                type="button"
+                class="secondary-btn"
+                (click)="cancelEditing()"
+                [disabled]="isSaving()"
+              >
+                Cancel
+              </button>
+            </div>
+
+          </form>
+        }
+
+        @if (successMessage()) {
+          <p class="success-message">{{ successMessage() }}</p>
+        }
+
+        @if (errorMessage() && isEditing()) {
+          <p class="error-message">{{ errorMessage() }}</p>
+        }
+
+      </section>
+    }
+
+    <!-- Change Password -->
+    <section class="password-card">
+
+      <div class="section-heading">
+        <h2>Change Password</h2>
+        <p>Update your password to keep your account secure.</p>
+      </div>
+
+      <form
+        [formGroup]="changePasswordForm"
+        (ngSubmit)="onChangePassword()"
+        class="password-form"
+      >
+
+        <div class="form-group">
+          <label for="oldPassword">Current Password</label>
+          <input
+            id="oldPassword"
+            type="password"
+            formControlName="oldPassword"
+            autocomplete="current-password"
+          />
+
+          @if (
+            changePasswordForm.controls.oldPassword.touched &&
+            changePasswordForm.controls.oldPassword.invalid
+          ) {
+            <small>Current password is required.</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="newPassword">New Password</label>
+          <input
+            id="newPassword"
+            type="password"
+            formControlName="newPassword"
+            autocomplete="new-password"
+          />
+
+          @if (
+            changePasswordForm.controls.newPassword.touched &&
+            changePasswordForm.controls.newPassword.invalid
+          ) {
+            <small>
+              Minimum 8 characters, one uppercase letter,
+              one number and one special character.
+            </small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm New Password</label>
+          <input
+            id="confirmPassword"
+            type="password"
+            formControlName="confirmPassword"
+            autocomplete="new-password"
+          />
+
+          @if (
+            changePasswordForm.controls.confirmPassword.touched &&
+            changePasswordForm.controls.confirmPassword.invalid
+          ) {
+            <small>Confirm your new password.</small>
+          }
+        </div>
+
+        @if (
+          changePasswordForm.hasError('passwordMismatch') &&
+          changePasswordForm.controls.confirmPassword.touched
+        ) {
+          <small class="form-error">Passwords do not match.</small>
+        }
+
+        <div class="form-actions">
+          <button
+            type="submit"
+            class="primary-btn"
+            [disabled]="isChangingPassword()"
+          >
+            {{ isChangingPassword() ? 'Changing...' : 'Change Password' }}
+          </button>
+        </div>
+
+      </form>
+
+      @if (passwordSuccessMessage()) {
+        <p class="success-message">{{ passwordSuccessMessage() }}</p>
+      }
+
+      @if (passwordErrorMessage()) {
+        <p class="error-message">{{ passwordErrorMessage() }}</p>
+      }
+
+    </section>
+
+    <!-- Danger Zone -->
+    <section class="delete-account-card">
+
+      <div class="danger-content">
+        <div class="danger-icon">
+          !
+        </div>
+
+        <div class="danger-text">
+          <h2>Delete Account</h2>
+          <p>
+            Permanently delete your account and remove access to your
+            personal information. This action cannot be undone.
+          </p>
+        </div>
+      </div>
+
+      @if (deleteAccountError()) {
+        <p class="error-message">
+          {{ deleteAccountError() }}
+        </p>
+      }
+
+      <div class="danger-actions">
+        <button
+          type="button"
+          class="delete-account-btn"
+          (click)="deleteAccount()"
+          [disabled]="isDeletingAccount()"
+        >
+          {{ isDeletingAccount() ? 'Deleting Account...' : 'Delete My Account' }}
+        </button>
+      </div>
+
+    </section>
+
+  </div>
+</section>

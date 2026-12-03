@@ -1,0 +1,281 @@
+<div class="menu-page">
+  <!-- FILTER SIDEBAR -->
+  <aside class="filters-sidebar">
+    <div class="sidebar-header">
+      <h2>Filters</h2>
+    </div>
+
+    <!-- Search -->
+    <div class="filter-group">
+      <h3>Search</h3>
+
+      <input
+        type="search"
+        placeholder="Search dishes"
+        [value]="searchQuery()"
+        (input)="onSearch($event)"
+        class="search-input"
+      />
+    </div>
+
+    <!-- Categories -->
+    <div class="filter-group">
+      <h3>Categories</h3>
+
+      @if (isLoading()) {
+        <p>Loading categories...</p>
+      } @else if (errorMessage(); as error) {
+        <p class="error-message">{{ error }}</p>
+
+        <button type="button" (click)="loadCategories()">Try Again</button>
+      } @else {
+        <div class="checkbox-list">
+          @for (category of categories(); track category.id) {
+            <label class="checkbox-option">
+              <input
+                type="checkbox"
+                [checked]="selectedCategoryId() === category.id"
+                (change)="toggleCategory(category.id!)"
+              />
+
+              <span>{{ category.name }}</span>
+            </label>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- Vegetarian -->
+    <div class="filter-group">
+      <h3>Vegetarian Only</h3>
+
+      <div class="radio-list">
+        <label class="radio-option">
+          <input
+            type="radio"
+            name="vegetarian"
+            [checked]="!vegetarianOnly()"
+            (change)="onVegetarianChange(false)"
+          />
+          <span>All dishes</span>
+        </label>
+
+        <label class="radio-option">
+          <input
+            type="radio"
+            name="vegetarian"
+            [checked]="vegetarianOnly()"
+            (change)="onVegetarianChange(true)"
+          />
+          <span>Vegetarian only</span>
+        </label>
+      </div>
+
+      <p class="selected-value">
+        Selected: {{ vegetarianOnly() ? 'Vegetarian only' : 'All dishes' }}
+      </p>
+    </div>
+
+    <!-- Spiciness -->
+    <div class="filter-group">
+      <h3>Spiciness</h3>
+
+      <div class="range-heading">
+        <span>Level</span>
+
+        <strong>
+          {{ selectedSpiciness() === null ? 'All levels' : selectedSpiciness() + ' / 5' }}
+        </strong>
+      </div>
+
+      <input
+        type="range"
+        min="0"
+        [max]="maxAvailableSpiciness()"
+        step="1"
+        [value]="selectedSpiciness() ?? 0"
+        (input)="onRangeChange($event, 'spiciness')"
+        class="range-input"
+      />
+
+      <div class="range-labels">
+        <span>0</span>
+        <span>{{ maxAvailableSpiciness() }}</span>
+      </div>
+    </div>
+
+    <!-- Minimum Rating -->
+    <div class="filter-group">
+      <h3>Minimum Rating</h3>
+
+      <div class="range-heading">
+        <span>Rating</span>
+
+        <strong>
+          {{ selectedRating() === null ? 'Any rating' : selectedRating() + ' ⭐' }}
+        </strong>
+      </div>
+
+      <input
+        type="range"
+        min="0"
+        [max]="maxAvailableRating()"
+        step="0.1"
+        [value]="selectedRating() ?? 0"
+        (input)="onRangeChange($event, 'rating')"
+        class="range-input"
+      />
+
+      <div class="range-labels">
+        <span>0</span>
+        <span>{{ maxAvailableRating() }}</span>
+      </div>
+    </div>
+
+    <!-- Minimum Price -->
+    <div class="filter-group">
+      <h3>Minimum Price</h3>
+
+      <div class="range-heading">
+        <span>Price from</span>
+
+        <strong>
+          {{ selectedMinPrice() === null ? 'Any' : '$' + selectedMinPrice() }}
+        </strong>
+      </div>
+
+      <input
+        type="range"
+        [min]="minAvailablePrice()"
+        [max]="maxAvailablePrice()"
+        step="1"
+        [value]="selectedMinPrice() ?? minAvailablePrice()"
+        (input)="onRangeChange($event, 'minPrice')"
+        class="range-input"
+      />
+
+      <div class="range-labels">
+        <span>${{ minAvailablePrice() }}</span>
+        <span>${{ maxAvailablePrice() }}</span>
+      </div>
+    </div>
+
+    <!-- Maximum Price -->
+    <div class="filter-group">
+      <h3>Maximum Price</h3>
+
+      <div class="range-heading">
+        <span>Price up to</span>
+
+        <strong>
+          {{ selectedMaxPrice() === null ? 'Any' : '$' + selectedMaxPrice() }}
+        </strong>
+      </div>
+
+      <input
+        type="range"
+        [min]="minAvailablePrice()"
+        [max]="maxAvailablePrice()"
+        step="1"
+        [value]="selectedMaxPrice() ?? maxAvailablePrice()"
+        (input)="onRangeChange($event, 'maxPrice')"
+        class="range-input"
+      />
+
+      <div class="range-labels">
+        <span>${{ minAvailablePrice() }}</span>
+        <span>${{ maxAvailablePrice() }}</span>
+      </div>
+    </div>
+
+    <button type="button" class="clear-filters-btn" (click)="clearAllFilters()">
+      Clear All Filters
+    </button>
+  </aside>
+
+  <!-- PRODUCTS SECTION -->
+  <section class="products-section">
+    <div class="products-header">
+      <h1>Our Menu</h1>
+      <p>Discover our delicious dishes</p>
+    </div>
+
+    
+
+    @if (isProductsLoading()) {
+      <p class="loading-message">Loading products...</p>
+    } @else if (productsError(); as error) {
+      <div class="error-message">
+        <p>{{ error }}</p>
+
+        <button type="button" (click)="loadProducts()">Try Again</button>
+      </div>
+    } @else if (products().length === 0) {
+      <div class="empty-message">
+        <h2>No products found</h2>
+        <p>Try changing or clearing your filters.</p>
+        <button type="button" class="clear-filters-btn" (click)="clearAllFilters()">
+          <span>Clear All Filters</span>
+        </button>
+      </div>
+    } @else {
+      <div class="products-grid">
+        @for (product of products(); track product.id) {
+          <article class="product-card">
+            <a class="product-image-link" [routerLink]="['/product', product.id]">
+              @if (product.image) {
+                <img
+                  [src]="product.image"
+                  [alt]="product.name ?? 'Restaurant dish'"
+                  class="product-image"
+                />
+              } @else {
+                <div class="image-placeholder">No image available</div>
+              }
+            </a>
+
+            <div class="product-info">
+              <a [routerLink]="['/product', product.id]" class="product-title">
+                <h3>{{ product.name }}</h3>
+              </a>
+
+              <p class="product-description">
+                {{ product.description }}
+              </p>
+
+              <div class="product-meta">
+                <span class="product-rating"> ⭐ {{ product.rate ?? 0 }} </span>
+
+                <strong class="product-price"> ${{ product.price ?? 0 }} </strong>
+              </div>
+
+              <button
+  type="button"
+  class="add-to-cart-btn"
+  (click)="addToCart(product.id)"
+  [disabled]="addingProductId() !== null"
+>
+  @if (addingProductId() === product.id) {
+    Adding...
+  } @else {
+    Add to Cart
+  }
+</button>
+            </div>
+          </article>
+        }
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination">
+        <button type="button" (click)="previousPage()" [disabled]="currentPage() === 1">
+          Previous
+        </button>
+
+        <span>Page {{ currentPage() }}</span>
+
+        <button type="button" (click)="nextPage()" [disabled]="!hasMore()">Next</button>
+      </div>
+    }
+  </section>
+</div>

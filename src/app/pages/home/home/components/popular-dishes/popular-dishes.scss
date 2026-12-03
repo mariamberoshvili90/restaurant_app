@@ -1,0 +1,275 @@
+:host {
+  display: block;
+}
+
+.popular-dishes {
+  padding: 80px 20px;
+  background: #f9fafb;
+}
+
+.section-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+
+  h2 {
+    font-size: 36px;
+    margin-bottom: 12px;
+    color: #222;
+  }
+
+  p {
+    color: #777;
+    font-size: 16px;
+  }
+}
+
+.dishes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.dish-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+}
+
+.dish-image {
+  display: block;
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+
+.dish-content {
+  padding: 22px;
+
+  h3 {
+    font-size: 21px;
+    margin-bottom: 12px;
+    color: #222;
+  }
+}
+
+.dish-description {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 45px;
+}
+
+.dish-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.rating {
+  color: #f59e0b;
+  font-weight: 600;
+}
+
+.price {
+  font-size: 20px;
+  font-weight: 700;
+  color: #222;
+}
+
+:host {
+  display: block;
+}
+
+.popular-dishes {
+  padding: 80px 24px;
+  background: #f9fafb;
+}
+
+.section-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+
+  h2 {
+    color: #222;
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  p {
+    color: #777;
+    font-size: 16px;
+  }
+}
+
+.dishes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.dish-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #eee;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.dish-card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  flex: 1;
+
+  &:focus-visible {
+    outline: 3px solid #f97316;
+    outline-offset: -3px;
+  }
+}
+
+.dish-image-wrapper {
+  width: 100%;
+  height: 230px;
+  overflow: hidden;
+  background: #f1f1f1;
+}
+
+.dish-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.dish-card:hover .dish-image {
+  transform: scale(1.05);
+}
+
+.dish-content {
+  padding: 22px 22px 12px;
+
+  h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #222;
+    margin: 0 0 12px;
+  }
+}
+
+.dish-description {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 45px;
+  margin: 0;
+}
+
+.dish-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #555;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.star {
+  color: #f59e0b;
+  font-size: 18px;
+}
+
+.price {
+  color: #222;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.dish-actions {
+  padding: 0 22px 22px;
+}
+
+.add-to-cart {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #f97316;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  span {
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  &:hover {
+    background: #ea580c;
+  }
+}
+
+@media (max-width: 900px) {
+  .dishes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .popular-dishes {
+    padding: 55px 16px;
+  }
+
+  .dishes-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .dish-image-wrapper {
+    height: 240px;
+  }
+}
+
+.add-to-cart:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

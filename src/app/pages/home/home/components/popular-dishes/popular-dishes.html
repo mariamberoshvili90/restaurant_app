@@ -1,0 +1,70 @@
+<section class="popular-dishes">
+  <div class="section-container">
+
+    <div class="section-heading">
+      <h2>Popular Dishes</h2>
+      <p>Discover our most loved dishes</p>
+    </div>
+
+    <div class="dishes-grid">
+      @for (dish of popularDishes(); track dish.id) {
+        <article class="dish-card">
+
+          <a
+            class="dish-card-link"
+            [routerLink]="['/product', dish.id]"
+            [attr.aria-label]="'View details for ' + dish.name"
+          >
+            <div class="dish-image-wrapper">
+              <img
+                [src]="dish.image"
+                [alt]="dish.name"
+                class="dish-image"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="dish-content">
+              <h3>{{ dish.name }}</h3>
+
+              <p class="dish-description">
+                {{ dish.description }}
+              </p>
+
+              <div class="dish-info">
+                <span class="rating">
+                  <span class="star">★</span>
+                  {{ dish.rate?.toFixed(1) }}
+                </span>
+
+                <span class="price">
+                  ${{ dish.price?.toFixed(2) }}
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <div class="dish-actions">
+         <div class="dish-actions">
+  <button
+    type="button"
+    class="add-to-cart"
+    (click)="addToCart(dish.id)"
+    [disabled]="addingProductId() !== null"
+  >
+    @if (addingProductId() === dish.id) {
+      Adding...
+    } @else {
+      <span>+</span>
+      Add to Cart
+    }
+  </button>
+</div>
+          </div>
+
+        </article>
+      }
+    </div>
+
+  </div>
+</section>

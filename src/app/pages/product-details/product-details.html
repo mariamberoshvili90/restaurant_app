@@ -1,0 +1,164 @@
+
+@if (product(); as dish) {
+  <section class="product-details">
+    <div class="details-container">
+      <!-- Left: Product Image -->
+      <div class="product-image">
+        <img [src]="dish.image" [alt]="dish.name" />
+      </div>
+
+      <!-- Right: Product Information -->
+      <div class="product-info">
+        <h1>{{ dish.name }}</h1>
+
+        <div class="rating">
+          <span class="star">★</span>
+          <span>{{ dish.rate }} rating</span>
+        </div>
+
+        <div class="price">${{ dish.price?.toFixed(2) }}</div>
+
+        @if (dish.vegetarian ?? dish.vegeterian) {
+          <span class="vegetarian-badge">
+            Vegetarian
+          </span>
+        }
+
+        <p class="description">
+          {{ dish.description }}
+        </p>
+
+        @if (dish.ingredients?.length) {
+          <div class="ingredients">
+            <h2>Ingredients</h2>
+
+            <ul>
+              @for (ingredient of dish.ingredients; track $index) {
+                <li>{{ ingredient }}</li>
+              }
+            </ul>
+          </div>
+        }
+
+        @if (dish.method) {
+          <div class="preparation">
+            <h2>Preparation Method</h2>
+            <p>{{ dish.method }}</p>
+          </div>
+        }
+
+        <!-- Cart Actions -->
+        <div class="cart-actions">
+          <!-- Quantity Control -->
+          <div class="quantity-control">
+            <button
+              type="button"
+              class="quantity-button"
+              (click)="decreaseQuantity()"
+              [disabled]="quantity() === 1"
+              aria-label="Decrease quantity"
+            >
+              −
+            </button>
+
+            <span class="quantity-value">
+              {{ quantity() }}
+            </span>
+
+            <button
+              type="button"
+              class="quantity-button"
+              (click)="increaseQuantity()"
+              aria-label="Increase quantity"
+            >
+              +
+            </button>
+          </div>
+
+          <!-- Add to Cart -->
+          <button
+            type="button"
+            class="add-to-cart"
+            (click)="addToCart(dish.id, quantity())"
+            [disabled]="isAdding()"
+          >
+            {{ isAdding() ? 'Adding...' : 'Add to Cart' }}
+          </button>
+        </div>
+
+        @if (cartMessage()) {
+          <p class="cart-success">
+            {{ cartMessage() }}
+          </p>
+        }
+
+        @if (cartError()) {
+          <p class="cart-error">
+            {{ cartError() }}
+          </p>
+        }
+      </div>
+    </div>
+  </section>
+}
+
+<!-- You May Also Like -->
+@if (recommendedProducts().length > 0) {
+  <section class="recommended-section">
+    <div class="recommended-container">
+      <div class="recommended-heading">
+        <h2>You May Also Like</h2>
+        <p>Discover more delicious dishes</p>
+      </div>
+
+      <div class="recommended-grid">
+        @for (dish of recommendedProducts(); track dish.id) {
+          <article class="recommended-card">
+            <!-- Product Link -->
+            <a
+              class="recommended-card-link"
+              [routerLink]="['/product', dish.id]"
+            >
+              <div class="recommended-image">
+                <img
+                  [src]="dish.image"
+                  [alt]="dish.name"
+                  loading="lazy"
+                />
+              </div>
+
+              <div class="recommended-content">
+                <h3>{{ dish.name }}</h3>
+
+                <p>{{ dish.description }}</p>
+
+                <div class="recommended-info">
+                  <span class="rating">
+                    <span class="star">★</span>
+                    {{ dish.rate?.toFixed(1) }}
+                  </span>
+
+                  <span class="price">
+                    ${{ dish.price?.toFixed(2) }}
+                  </span>
+                </div>
+              </div>
+            </a>
+
+            <!-- Add to Cart -->
+            <div class="recommended-actions">
+              <button
+                type="button"
+                class="add-to-cart"
+                (click)="addToCart(dish.id, 1)"
+                [disabled]="isAdding()"
+              >
+                {{ isAdding() ? 'Adding...' : 'Add to Cart' }}
+              </button>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+}

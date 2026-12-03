@@ -1,0 +1,80 @@
+<header class="header">
+  <div class="header-container">
+    <div class="left-side">
+      <span class="logo">Foodie</span>
+
+      <nav class="desktop-nav">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          Home
+        </a>
+
+        <a routerLink="/menu" routerLinkActive="active"> Menu </a>
+      </nav>
+    </div>
+
+    <div class="right-side desktop-nav">
+      <a routerLink="/cart" routerLinkActive="active">Cart</a>
+      @if (authService.isAuthenticated()) {
+        <div class="account-menu">
+          <button
+            class="user-icon"
+            type="button"
+            aria-label="User account"
+            (click)="toggleAccountMenu()"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="8" r="4" />
+              <path d="M5 21a7 7 0 0 1 14 0" />
+            </svg>
+          </button>
+
+          @if (isAccountMenuOpen()) {
+            <div class="account-dropdown">
+              <a routerLink="/profile" (click)="closeAccountMenu()"> My Account </a>
+              <button type="button" (click)="logout()">Logout</button>
+            </div>
+          }
+        </div>
+      } @else {
+        <a routerLink="/login" (click)="closeMenu()">Login</a>
+        <a routerLink="/register" (click)="closeMenu()">Sign Up</a>
+      }
+    </div>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="isMenuOpen()"
+      aria-label="Toggle navigation menu"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  @if (isMenuOpen()) {
+    <nav class="mobile-menu">
+      <a routerLink="/" (click)="closeMenu()">Home</a>
+      <a routerLink="/menu" (click)="closeMenu()">Menu</a>
+      <a routerLink="/cart" (click)="closeMenu()">Cart</a>
+      @if (authService.isAuthenticated()) {
+        <button type="button" (click)="logout()">Logout</button>
+      } @else {
+        <a routerLink="/login" (click)="closeMenu()">Login</a>
+        <a routerLink="/register" (click)="closeMenu()">Sign Up</a>
+      }
+    </nav>
+  }
+</header>

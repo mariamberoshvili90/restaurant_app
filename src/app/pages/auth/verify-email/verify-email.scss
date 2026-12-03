@@ -1,0 +1,88 @@
+.auth-page {
+  min-height: 75vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  background: #f8f8f8;
+}
+
+.verify-card {
+  width: 100%;
+  max-width: 430px;
+  padding: 35px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.07);
+}
+
+.verify-header {
+  text-align: center;
+  margin-bottom: 28px;
+
+  h1 {
+    font-size: 26px;
+    margin-bottom: 10px;
+    color: #252525;
+  }
+
+  p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+
+  label {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  input {
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+
+    &:focus {
+      border-color: #f28c28;
+    }
+  }
+}
+
+.error-text {
+  color: #dc3545;
+  font-size: 12px;
+}
+
+.server-error {
+  margin-bottom: 15px;
+}
+
+.verify-btn {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 7px;
+  background: #f28c28;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: #df7817;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}

@@ -1,0 +1,93 @@
+<section class="cart-page">
+  <div class="cart-container">
+    <h1>Shopping Cart</h1>
+
+    @if (isLoading()) {
+      <p>Loading your cart...</p>
+    } @else if (errorMessage()) {
+      <p class="error-message">{{ errorMessage() }}</p>
+    } @else if (cart(); as cartData) {
+      @if (cartData.items.length > 0) {
+        <div class="cart-items">
+          @for (item of cartData.items; track item.id) {
+            <article class="cart-item">
+              <img [src]="item.product.image" [alt]="item.product.name" class="cart-item-image" />
+
+              <div class="cart-item-info">
+                <h3>{{ item.product.name }}</h3>
+
+                <p>{{ item.product.description }}</p>
+
+                <span> Price: ${{ item.product.price.toFixed(2) }} </span>
+
+                <div class="quantity-controls">
+                  <button
+                    type="button"
+                    (click)="changeQuantity(item.id, item.quantity, -1)"
+                    [disabled]="
+                      item.quantity <= 1 || updatingItemId() !== null || deletingItemId() !== null
+                    "
+                  >
+                    −
+                  </button>
+
+                  <span>{{ item.quantity }}</span>
+
+                  <button
+                    type="button"
+                    (click)="changeQuantity(item.id, item.quantity, 1)"
+                    [disabled]="updatingItemId() !== null || deletingItemId() !== null"
+                  >
+                    +
+                  </button>
+                </div>
+
+                <strong> Total: ${{ (item.product.price * item.quantity).toFixed(2) }} </strong>
+
+                <button
+                  type="button"
+                  class="remove-btn"
+                  (click)="removeItem(item.id)"
+                  [disabled]="updatingItemId() !== null || deletingItemId() !== null"
+                >
+                  @if (deletingItemId() === item.id) {
+                    Removing...
+                  } @else {
+                    Remove
+                  }
+                </button>
+              </div>
+            </article>
+          }
+        </div>
+
+        @if (cartMessage()) {
+          <p class="cart-message">{{ cartMessage() }}</p>
+        }
+<div class="cart-summary">
+  <p>Total Items: {{ totalItems() }}</p>
+
+  <h2>Total Price: ${{ totalPrice().toFixed(2) }}</h2>
+</div>
+      } @else {
+        <div class="empty-cart">
+          <div class="empty-cart-icon">
+            <span>🛒</span>
+          </div>
+
+          <h2>Your cart is empty</h2>
+
+          <p>
+            Looks like you haven't added anything to your cart yet. Discover our delicious dishes
+            and add your favorites!
+          </p>
+
+          <a routerLink="/menu" class="explore-menu-btn">
+            Explore Menu
+            <span>→</span>
+          </a>
+        </div>
+      }
+    }
+  </div>
+</section>
